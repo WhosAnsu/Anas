@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+    <title>Portfolio Website</title>
+</head>
+<body>
+    <header>
+        <a href="#" class="logo">Anas</a>
+
+        <nav>
+            <a href="#home" class="active"> Home</a>
+            <a href="#skills" >Skills</a>
+            <a href="#education" >Education</a>
+            <a href="#contact" >Contact</a>
+        </nav>
+    </header>
+    <section class="home reveal" id="home">
+        <div class="home-img">
+            <img src="main.jpg" alt="">
+        </div>
+        <div class="home-content">
+            <h1>Hi, It's <span>Anas</span></h1>
+            <h3 class="typing-text">I'm a <span></span></h3>
+            <p>Hi, I’m Anas. This website is my personal portfolio created for the TCSE1IIT subject. My goal is to develop strong technical skills in web development and IT support. I am seeking entry-level opportunities where I can gain hands-on experience while continuing to strengthen my problem-solving and technical abilities.</p>
+            <div class="social-icons">
+                <a href="#"><i class="fa-brands fa-linkedin"></i></a>
+                <a href="#"><i class="fa-brands fa-github"></i></a>
+            </div>
+            <a href="#" class="btn">Hire me</a>
+        </div>
+    </section>
+
+    <section id="skills" class="skills reveal">
+      <h2 class="section-title">Skills</h2>
+        <div class="skills-container">
+        <span>HTML</span>
+        <span>CSS</span>
+        <span>JavaScript</span>
+        <span>Python</span>
+        </div>
+    </section>
+
+    <section id="education" class="education reveal">
+      <h2 class="section-title">Education</h2>
+       <div class="education-box">
+        <h3>Highschool Student</h3>
+        <p>Jeddah International School English Section</p>
+        <span>2011 – 2024</span>
+
+        <h3>Cybersecurity Student</h3>
+        <p>LaTrobe University</p>
+        <span>2025 – Present</span>
+       </div>
+    </section>
+
+    <section id="contact" class="contact reveal">
+     <h2 class="section-title">Contact</h2>
+      <form class="contact-form">
+        <input type="text" placeholder="Your Name" required>
+        <input type="email" placeholder="Your Email" required>
+        <textarea placeholder="Your Message"></textarea>
+        <button class="btn">Send Message</button>
+       </form>
+    </section>
+
+    <script>
+  const revealEls = document.querySelectorAll(".reveal, .reveal-stagger");
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add("show");
+          observer.unobserve(entry.target); // animate once
+        }
+      });
+    },
+    { threshold: 0.15 }
+  );
+
+  revealEls.forEach((el) => observer.observe(el));
+</script>
+
+</body>
+</html>
+</html>
